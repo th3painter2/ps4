@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Carbon Fiber Micro Weave Pattern -->
+    <pattern id="carbonWeave" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#07070b"/>
+      <polygon points="0,0 7,0 0,7" fill="#101017"/>
+      <polygon points="7,7 14,7 7,14" fill="#101017"/>
+      <polygon points="7,0 14,0 14,7" fill="#0b0b11"/>
+      <polygon points="0,7 7,7 7,14" fill="#0b0b11"/>
+      <line x1="0" y1="0" x2="14" y2="14" stroke="#ffffff" stroke-opacity="0.022" stroke-width="0.6"/>
+    </pattern>
+
+    <!-- Center Ambient Crimson Glow -->
+    <radialGradient id="crimsonCore" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.24"/>
+      <stop offset="35%" stop-color="#991b1b" stop-opacity="0.11"/>
+      <stop offset="72%" stop-color="#14060b" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#050508" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Bottom Rim Glow -->
+    <radialGradient id="bottomGlow" cx="50%" cy="100%" r="52%">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.18"/>
+      <stop offset="65%" stop-color="#450a0a" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#050508" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="72%">
+      <stop offset="48%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#020204" stop-opacity="0.82"/>
+    </radialGradient>
+
+    <!-- Neon Trace Gradients -->
+    <linearGradient id="traceLeft" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff1e42" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#e11d48" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="traceRight" x1="1920" y1="0" x2="1320" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff1e42" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#e11d48" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="slashGrad" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff2a4b" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Carbon Surface -->
+  <rect width="1920" height="1080" fill="url(#carbonWeave)"/>
+  <!-- Crimson Ambient Core & Rim -->
+  <rect width="1920" height="1080" fill="url(#crimsonCore)"/>
+  <rect width="1920" height="1080" fill="url(#bottomGlow)"/>
+
+  <!-- Subtle Diagonal Tactical Energy Slashes -->
+  <g opacity="0.55">
+    <line x1="-100" y1="980" x2="900" y2="-20" stroke="url(#slashGrad)" stroke-width="2"/>
+    <line x1="1020" y1="1100" x2="2020" y2="100" stroke="url(#slashGrad)" stroke-width="2"/>
+    <line x1="140" y1="1080" x2="1220" y2="0" stroke="#e11d48" stroke-opacity="0.05" stroke-width="1"/>
+    <line x1="700" y1="1080" x2="1780" y2="0" stroke="#e11d48" stroke-opacity="0.05" stroke-width="1"/>
+  </g>
+
+  <!-- Subtle Hexagonal Radar / HUD Ring behind center -->
+  <g transform="translate(960, 440)" opacity="0.22">
+    <polygon points="0,-310 268,-155 268,155 0,310 -268,155 -268,-155" fill="none" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="14 10"/>
+    <circle r="245" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 10"/>
+    <circle r="360" fill="none" stroke="#e11d48" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M-390 0 H-320 M320 0 H390 M0 -390 V-330 M0 330 V390" stroke="#ff3b5c" stroke-opacity="0.4" stroke-width="1.5"/>
+  </g>
+
+  <!-- Left Precision PCB Electronics Circuit Traces -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 170 H165 L230 235 H420 L465 190 H560" stroke="url(#traceLeft)" stroke-width="2.2"/>
+    <circle cx="420" cy="235" r="4" fill="#ff2a4b" fill-opacity="0.55"/>
+    <circle cx="560" cy="190" r="3" fill="#ff2a4b" fill-opacity="0.4"/>
+
+    <path d="M0 245 H125 L175 295 H310" stroke="url(#traceLeft)" stroke-width="1.4" opacity="0.7"/>
+    <circle cx="310" cy="295" r="3.5" fill="#e11d48" fill-opacity="0.5"/>
+
+    <path d="M0 540 H140 L215 465 H360 L410 515 H510" stroke="url(#traceLeft)" stroke-width="1.8" opacity="0.8"/>
+    <circle cx="215" cy="465" r="3.5" fill="#ff3b5c" fill-opacity="0.6"/>
+    <circle cx="510" cy="515" r="3" fill="#e11d48" fill-opacity="0.35"/>
+
+    <path d="M0 840 H190 L260 770 H440 L495 825 H590" stroke="url(#traceLeft)" stroke-width="2" opacity="0.85"/>
+    <circle cx="260" cy="770" r="4" fill="#ff2a4b" fill-opacity="0.55"/>
+    <circle cx="440" cy="770" r="3" fill="#ffffff" fill-opacity="0.25"/>
+
+    <path d="M0 910 H130 L180 860 H320" stroke="url(#traceLeft)" stroke-width="1.3" opacity="0.6"/>
+    <circle cx="320" cy="860" r="3" fill="#e11d48" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Right Precision PCB Electronics Circuit Traces (Mirrored) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1920 170 H1755 L1690 235 H1500 L1455 190 H1360" stroke="url(#traceRight)" stroke-width="2.2"/>
+    <circle cx="1500" cy="235" r="4" fill="#ff2a4b" fill-opacity="0.55"/>
+    <circle cx="1360" cy="190" r="3" fill="#ff2a4b" fill-opacity="0.4"/>
+
+    <path d="M1920 245 H1795 L1745 295 H1610" stroke="url(#traceRight)" stroke-width="1.4" opacity="0.7"/>
+    <circle cx="1610" cy="295" r="3.5" fill="#e11d48" fill-opacity="0.5"/>
+
+    <path d="M1920 540 H1780 L1705 465 H1560 L1510 515 H1410" stroke="url(#traceRight)" stroke-width="1.8" opacity="0.8"/>
+    <circle cx="1705" cy="465" r="3.5" fill="#ff3b5c" fill-opacity="0.6"/>
+    <circle cx="1410" cy="515" r="3" fill="#e11d48" fill-opacity="0.35"/>
+
+    <path d="M1920 840 H1730 L1660 770 H1480 L1425 825 H1330" stroke="url(#traceRight)" stroke-width="2" opacity="0.85"/>
+    <circle cx="1660" cy="770" r="4" fill="#ff2a4b" fill-opacity="0.55"/>
+    <circle cx="1480" cy="770" r="3" fill="#ffffff" fill-opacity="0.25"/>
+
+    <path d="M1920 910 H1790 L1740 860 H1600" stroke="url(#traceRight)" stroke-width="1.3" opacity="0.6"/>
+    <circle cx="1600" cy="860" r="3" fill="#e11d48" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Subtle Etched PlayStation Geometric Symbols along flanks -->
+  <g stroke="#ffffff" stroke-opacity="0.065" stroke-width="2.2" fill="none">
+    <!-- Triangle top-left -->
+    <polygon points="150,370 174,412 126,412"/>
+    <!-- Circle mid-left -->
+    <circle cx="110" cy="650" r="21"/>
+    <!-- Cross top-right -->
+    <path d="M1752 372 L1788 408 M1788 372 L1752 408"/>
+    <!-- Square mid-right -->
+    <rect x="1786" y="630" width="38" height="38" rx="3"/>
+  </g>
+
+  <!-- Corner Tactical HUD Brackets -->
+  <g stroke="#e11d48" stroke-opacity="0.42" stroke-width="2.5" fill="none">
+    <path d="M26 78 V26 H78"/>
+    <path d="M1842 26 H1894 V78"/>
+    <path d="M26 1002 V1054 H78"/>
+    <path d="M1842 1054 H1894 V1002"/>
+  </g>
+
+  <!-- Deep Outer Vignette -->
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+</svg>

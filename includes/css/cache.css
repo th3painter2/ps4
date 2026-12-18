@@ -1,0 +1,104 @@
+/* ==========================================================
+   AL-SHIHAB PS4 HOST — STEALTH CRIMSON CACHE SCREEN
+   ========================================================== */
+
+.cache-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+}
+
+.cache-card {
+    background: -webkit-linear-gradient(165deg, rgba(22, 22, 30, 0.95) 0%, rgba(11, 11, 16, 0.97) 100%);
+    background: linear-gradient(165deg, rgba(22, 22, 30, 0.95) 0%, rgba(11, 11, 16, 0.97) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-top: 3px solid #e11d48;
+    border-radius: 18px;
+    padding: 2.5rem 2.25rem;
+    width: 100%;
+    max-width: 440px;
+    -webkit-box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(225, 29, 72, 0.18);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(225, 29, 72, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cache-emblem {
+    width: 84px;
+    height: 84px;
+    margin-bottom: 16px;
+    -webkit-filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.6));
+    filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.6));
+}
+
+.cache-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+    text-shadow: 0 0 18px rgba(225, 29, 72, 0.45);
+}
+
+.cache-brand-sub {
+    font-size: 0.9rem;
+    color: #fda4af;
+    margin-bottom: 22px;
+    letter-spacing: 0.02em;
+}
+
+.progress-bar-wrap {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(225, 29, 72, 0.35);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: -webkit-linear-gradient(left, #b91c1c, #e11d48, #ff4d6d);
+    background: linear-gradient(90deg, #b91c1c, #e11d48, #ff4d6d);
+    border-radius: 9999px;
+    -webkit-box-shadow: 0 0 14px rgba(255, 42, 75, 0.8);
+    box-shadow: 0 0 14px rgba(255, 42, 75, 0.8);
+    transition: width 0.3s ease;
+}
+
+.cache-subtitle {
+    font-size: 0.95rem;
+    color: rgba(241, 245, 249, 0.82);
+    min-height: 1.5em;
+    font-weight: 600;
+}
+
+.cache-footer {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(226, 232, 240, 0.72);
+}
+
+.cache-footer strong {
+    color: #ff4d6d;
+}
+
+#cacheFrame {
+    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}

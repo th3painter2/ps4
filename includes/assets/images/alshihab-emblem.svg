@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff1e42" stop-opacity="0.42"/>
+      <stop offset="58%" stop-color="#dc2626" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metalShield" x1="36" y1="20" x2="220" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#272730"/>
+      <stop offset="45%" stop-color="#131319"/>
+      <stop offset="100%" stop-color="#08080c"/>
+    </linearGradient>
+    <linearGradient id="rimCrimson" x1="40" y1="24" x2="216" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff4d6d"/>
+      <stop offset="48%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="boltFill" x1="176" y1="48" x2="80" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="22%" stop-color="#ff6b81"/>
+      <stop offset="68%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="silverAccent" x1="48" y1="48" x2="208" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#9ca3af" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28"/>
+    </linearGradient>
+    <filter id="crimsonGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient Halo -->
+  <circle cx="128" cy="128" r="124" fill="url(#halo)"/>
+
+  <!-- Outer Precision Ring -->
+  <circle cx="128" cy="128" r="112" stroke="#e11d48" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="18 8 4 8"/>
+
+  <!-- Main Hexagonal Shield -->
+  <polygon points="128,16 224,70 224,186 128,240 32,186 32,70" fill="url(#metalShield)" stroke="url(#rimCrimson)" stroke-width="4.5"/>
+
+  <!-- Inner Brushed Bevel -->
+  <polygon points="128,30 212,78 212,178 128,226 44,178 44,78" fill="none" stroke="url(#silverAccent)" stroke-width="1.8"/>
+
+  <!-- Subtle Microchip Circuit Traces -->
+  <g stroke="#ff2a4b" stroke-opacity="0.52" stroke-width="2" stroke-linecap="round">
+    <path d="M52 104 H78 L92 90"/>
+    <circle cx="52" cy="104" r="3" fill="#ff4d6d"/>
+    <path d="M204 152 H178 L164 166"/>
+    <circle cx="204" cy="152" r="3" fill="#ff4d6d"/>
+    <path d="M64 166 H86 L98 154" stroke-opacity="0.3"/>
+    <path d="M192 90 H170 L158 102" stroke-opacity="0.3"/>
+  </g>
+
+  <!-- PlayStation Geometric Micro Accents on Shield Edges -->
+  <g stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.8" fill="none">
+    <polygon points="128,42 134,52 122,52"/>
+    <circle cx="128" cy="209" r="5"/>
+    <path d="M56 124 L64 132 M64 124 L56 132"/>
+    <rect x="192" y="123" width="9" height="9" rx="1"/>
+  </g>
+
+  <!-- Core Meteor / Al-Shihab Star Bolt -->
+  <path d="M168 54 L108 122 H142 L86 202 L114 136 H82 Z" fill="url(#boltFill)" filter="url(#crimsonGlow)"/>
+  <!-- Metallic Specular Highlight inside bolt -->
+  <path d="M158 66 L116 116 H134 L122 128 L104 128 L158 66 Z" fill="#ffffff" fill-opacity="0.35"/>
+
+  <!-- Top & Bottom Tactical Crimson Nodes -->
+  <rect x="122" y="12" width="12" height="5" rx="2" fill="#ff3b5c"/>
+  <rect x="122" y="239" width="12" height="5" rx="2" fill="#ff3b5c"/>
+</svg>

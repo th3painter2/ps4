@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="cyberGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#070815"/>
+      <path d="M32 0 H0 V32" fill="none" stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="cyberGlow1" cx="25%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#070815" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyberGlow2" cx="78%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#070815" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#cyberGrid)"/>
+  <rect width="1920" height="1080" fill="url(#cyberGlow1)"/>
+  <rect width="1920" height="1080" fill="url(#cyberGlow2)"/>
+  <g stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2" fill="none">
+    <path d="M0 180 H180 L250 250 H430"/>
+    <path d="M1920 180 H1740 L1670 250 H1490"/>
+    <path d="M0 860 H180 L250 790 H430"/>
+    <path d="M1920 860 H1740 L1670 790 H1490"/>
+  </g>
+</svg>

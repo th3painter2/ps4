@@ -1,0 +1,236 @@
+/* ==========================================================
+   AL-SHIHAB PS4 HOST — OBSIDIAN GOLD EDITION (catppuccino.css)
+   Carbon Obsidian + Metallic GoldHEN Gold (#f59e0b / #fbbf24)
+   ========================================================== */
+
+body,
+.bg-gray-900 {
+    background-color: #090806 !important;
+    background-image: -webkit-radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.16) 0%, rgba(9, 8, 6, 0.92) 65%), url('../../assets/icons/carbon-pattern.svg') !important;
+    background-image: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.16) 0%, rgba(9, 8, 6, 0.92) 65%), url('../../assets/icons/carbon-pattern.svg') !important;
+    background-size: cover, 16px 16px !important;
+    background-attachment: fixed, fixed !important;
+    color: #fef3c7 !important;
+}
+
+.bg-gray-800 { background-color: rgba(20, 17, 12, 0.94); }
+.bg-gray-700 { background-color: #241e15; }
+.bg-gray-700\/60 { background-color: rgba(36, 30, 21, 0.85); }
+.bg-black\/50 { background-color: rgba(6, 5, 3, 0.8); }
+.bg-white\/5 { background-color: rgba(251, 191, 36, 0.05); }
+.bg-white\/10 { background-color: rgba(251, 191, 36, 0.14); }
+.bg-yellow-600 { background-color: #d97706; }
+.bg-yellow-700 { background-color: #b45309; }
+.bg-blue-600 {
+    background-color: #d97706;
+    background-image: -webkit-linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+    background-image: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+    color: #0b0906 !important;
+}
+.bg-red-600 { background-color: #dc2626; }
+.bg-red-700 { background-color: #991b1b; }
+.bg-gray-50 { background-color: transparent; }
+
+.text-white { color: #fffbeb; }
+.text-white\/90 { color: rgba(255, 251, 235, 0.92); }
+.text-white\/80 { color: rgba(254, 243, 199, 0.84); }
+.text-white\/70 { color: rgba(253, 230, 138, 0.75); }
+.text-white\/60 { color: rgba(217, 189, 132, 0.72); }
+.text-blue-400, .text-blue-500 { color: #fbbf24; }
+.text-blue-300 { color: #fde68a; }
+.text-cyan-300 { color: #fbbf24; }
+.text-yellow-200 { color: #fef08a; }
+.text-yellow-200\/80 { color: rgba(254, 240, 138, 0.85); }
+.text-gray-600 { color: #a89678; }
+
+.brand-title {
+    color: #fffbeb;
+    text-shadow: 0 0 26px rgba(245, 158, 11, 0.52), 0 4px 16px rgba(0, 0, 0, 0.9);
+}
+
+.brand-subtitle-pill {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    color: #fde68a;
+}
+
+.brand-dot {
+    background-color: #fbbf24;
+    -webkit-box-shadow: 0 0 10px #fbbf24;
+    box-shadow: 0 0 10px #fbbf24;
+}
+
+.brand-divider-line {
+    background: -webkit-linear-gradient(left, transparent, #f59e0b, transparent);
+    background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+}
+
+#ps-logo-container {
+    background: -webkit-radial-gradient(circle at 35% 30%, #2a2110 0%, #14100a 60%, #090806 100%);
+    background: radial-gradient(circle at 35% 30%, #2a2110 0%, #14100a 60%, #090806 100%);
+    border: 2px solid rgba(251, 191, 36, 0.75);
+    -webkit-box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.14), 0 0 40px rgba(245, 158, 11, 0.38);
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.14), 0 0 40px rgba(245, 158, 11, 0.38);
+}
+
+#ps-logo-container:hover {
+    border-color: #fde68a;
+    -webkit-box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.22), 0 0 54px rgba(251, 191, 36, 0.62);
+    box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.22), 0 0 54px rgba(251, 191, 36, 0.62);
+}
+
+.core-ring-outer { border-color: rgba(251, 191, 36, 0.5); }
+.core-ring-inner { border-color: rgba(255, 251, 235, 0.2); }
+
+#ps-logo {
+    fill: #fbbf24 !important;
+    -webkit-filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.75));
+    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.75));
+}
+
+.gaming-panel,
+#choosejb-initial,
+#exploit-status-panel,
+#payloadsSection,
+#about-popup,
+#settings-popup,
+#theme-popup,
+#choose-fanThreshold {
+    background: -webkit-linear-gradient(165deg, rgba(24, 20, 14, 0.96) 0%, rgba(13, 11, 8, 0.97) 100%) !important;
+    background: linear-gradient(165deg, rgba(24, 20, 14, 0.96) 0%, rgba(13, 11, 8, 0.97) 100%) !important;
+    border: 1px solid rgba(251, 191, 36, 0.22) !important;
+    border-top: 2px solid #f59e0b !important;
+    -webkit-box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+}
+
+#initial-screen.compact {
+    background: rgba(18, 15, 10, 0.96) !important;
+    border: 1px solid rgba(251, 191, 36, 0.35) !important;
+    border-bottom: 2px solid #f59e0b !important;
+}
+
+.compatibilityMessage {
+    background: rgba(18, 15, 10, 0.88);
+    border: 1px solid rgba(251, 191, 36, 0.26);
+}
+
+.hud-btn,
+#initial-screen header button,
+#header2 button {
+    background-color: rgba(26, 21, 14, 0.92);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    color: #fef3c7;
+}
+
+.hud-btn:hover,
+#initial-screen header button:hover,
+#header2 button:hover {
+    background-color: rgba(245, 158, 11, 0.24);
+    border-color: #fbbf24;
+    color: #ffffff;
+}
+
+#updateCache {
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: #fef3c7;
+}
+
+#updateCache:hover {
+    background: #f59e0b;
+    color: #090806;
+}
+
+.hen-choice-card {
+    background-color: rgba(22, 18, 12, 0.9);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.hen-choice-card:hover {
+    background-color: rgba(245, 158, 11, 0.18);
+    border-color: #fbbf24;
+}
+
+#DebugConsole {
+    background-color: #080705 !important;
+    background-image: url('../../assets/icons/gold-watermark.svg') !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: 190px auto !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+}
+
+.payloadContainer > div {
+    background: -webkit-linear-gradient(155deg, rgba(28, 23, 15, 0.95) 0%, rgba(15, 12, 8, 0.97) 100%) !important;
+    background: linear-gradient(155deg, rgba(28, 23, 15, 0.95) 0%, rgba(15, 12, 8, 0.97) 100%) !important;
+    border: 1px solid rgba(251, 191, 36, 0.18) !important;
+    border-right: 3px solid #f59e0b !important;
+}
+
+html[dir="ltr"] .payloadContainer > div {
+    border-right: 1px solid rgba(251, 191, 36, 0.18) !important;
+    border-left: 3px solid #f59e0b !important;
+}
+
+.payloadContainer:hover > div {
+    border-color: #fbbf24 !important;
+    -webkit-box-shadow: 0 8px 24px rgba(245, 158, 11, 0.22);
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.22);
+}
+
+.payload-icon-wrap {
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #fbbf24;
+}
+
+.fw-pill-badge {
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    color: #fde68a;
+}
+
+input[type="radio"] { border: 2px solid #78623d; background: #14110b; }
+input[type="radio"]:checked { border: 2px solid #fde68a; background: #f59e0b; }
+input[type="checkbox"], .accent-blue-500 { accent-color: #f59e0b; }
+
+.fwSelected { border-radius: 6px; background-color: #f59e0b; color: #090806; font-weight: 700; }
+::-webkit-scrollbar-track { background-color: #0b0906; }
+::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 10px; }
+
+.category-tools { background-color: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4) !important; }
+.category-advanced { background-color: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(252, 165, 165, 0.35) !important; }
+.category-linux { background-color: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(216, 180, 254, 0.35) !important; }
+.category-homebrew { background-color: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.35) !important; }
+
+.border { border: 1px solid rgba(251, 191, 36, 0.18); }
+.border-2 { border-width: 2px; border-style: solid; border-color: currentColor; }
+.border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+.border-white\/20 { border-color: rgba(251, 191, 36, 0.24); }
+.border-blue-500 { border-color: #f59e0b; }
+.border-transparent { border-color: transparent; }
+.border-gray-200, .border-gray-700 { border-color: rgba(251, 191, 36, 0.18); }
+
+.hover\:bg-gray-700:hover { background-color: rgba(245, 158, 11, 0.22); }
+.hover\:text-white:hover { color: #ffffff; }
+.hover\:bg-white\/10:hover { background-color: rgba(245, 158, 11, 0.18); }
+.hover\:bg-blue-700:hover { background-color: #d97706; }
+.hover\:text-gray-600:hover { color: #fbbf24; }
+.hover\:border-gray-300:hover { border-color: #fbbf24; }
+.focus-within\:border-blue-500:focus-within { border-color: #fbbf24; }
+.focus\:ring-2:focus, .focus\:ring-blue-400:focus { box-shadow: 0 0 0 2px #fbbf24; }
+
+.tabs { background-color: rgba(16, 13, 9, 0.96) !important; border-bottom: 1px solid rgba(251, 191, 36, 0.18); }
+.tabs ul { border-color: rgba(251, 191, 36, 0.18); }
+.tabs button { border-color: transparent; color: rgba(254, 243, 199, 0.72); }
+.tabs button[aria-selected="true"] { border-color: #fbbf24; color: #fbbf24; border-bottom: 2px solid #fbbf24; background: rgba(245, 158, 11, 0.14) !important; }
+.tabs button:not([aria-selected="true"]):hover { color: #fffbeb; border-color: #fbbf24; }
+
+.engineer-badge { background: rgba(20, 16, 10, 0.92); border: 1px solid rgba(251, 191, 36, 0.42); color: #fffbeb; }
+.engineer-name { color: #fbbf24; }
+#scrollDown { background: rgba(24, 19, 12, 0.9); border: 1px solid rgba(251, 191, 36, 0.45); color: #fbbf24; }
+#autoJbTimer { border-color: #f59e0b !important; }
+#successRate { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; }
+select option { background-color: #16120c; color: #fffbeb; }
+#site-footer { background: rgba(10, 8, 6, 0.96); border-top: 1px solid rgba(245, 158, 11, 0.32); }

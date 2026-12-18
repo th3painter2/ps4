@@ -1,0 +1,151 @@
+/* ==========================================================
+   AL-SHIHAB PS4 HOST — COMPACT DASHBOARD LAYOUT (compact.css)
+   Single-Viewport Unified Command Center | RTL/LTR & PS4 Safe
+   ========================================================== */
+
+@import url('./index.css');
+
+html,
+body {
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow: hidden !important;
+}
+
+.mainContainer {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+/* Slim Top Unified Command Strip */
+#initial-screen {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: initial !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 16px !important;
+    margin-bottom: 10px !important;
+    border-radius: 14px !important;
+}
+
+#initial-screen header {
+    position: static !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.hud-brand-chip {
+    display: none !important;
+}
+
+#brand-banner {
+    flex-direction: row !important;
+    align-items: center !important;
+    margin: 0 12px !important;
+    text-align: start !important;
+}
+
+.brand-crest-row {
+    margin: 0 !important;
+}
+
+.brand-divider-line {
+    display: none !important;
+}
+
+.brand-emblem-img {
+    width: 38px !important;
+    height: 38px !important;
+    margin-left: 10px !important;
+}
+
+html[dir="ltr"] .brand-emblem-img {
+    margin-left: 0 !important;
+    margin-right: 10px !important;
+}
+
+.brand-title {
+    font-size: 1.28rem !important;
+    margin: 0 !important;
+}
+
+.brand-subtitle-pill {
+    display: none !important;
+}
+
+#initial-screen #pslogo,
+#choosejb-initial,
+.hero-bottom-dock,
+#scrollDown,
+#exploitChainLabel {
+    display: none !important;
+}
+
+#click-to-start-text {
+    font-size: 0.88rem !important;
+    margin: 0 10px !important;
+    opacity: 0.85;
+}
+
+.compatibilityMessage {
+    margin: 0 8px !important;
+    padding: 5px 12px !important;
+}
+
+#PS4FW {
+    font-size: 0.85rem !important;
+    margin: 0 !important;
+}
+
+/* Remaining Viewport Split Deck */
+#exploit-main-screen {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+#exploitContainer {
+    height: 100% !important;
+    padding: 0 !important;
+}
+
+#DebugConsole {
+    flex-grow: 1 !important;
+    min-height: 100px !important;
+    margin-bottom: 10px !important;
+}
+
+#payloadsGrid {
+    flex-grow: 1 !important;
+    overflow-y: auto !important;
+}
+
+#site-footer {
+    flex: 0 0 auto !important;
+    padding: 7px 14px !important;
+    margin-top: 8px !important;
+    border-radius: 10px !important;
+    font-size: 0.8rem !important;
+}
+
+@media (max-width: 727px) {
+    #exploit-status-panel,
+    #initial-screen {
+        display: none !important;
+    }
+
+    #payloadsSection {
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+    }
+}

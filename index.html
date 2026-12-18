@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>مكتب الشهاب لصيانة الأجهزة الإلكترونية</title>
+    <meta name="description"
+        content="مكتب الشهاب لصيانة الأجهزة الإلكترونية — بإشراف المهندس احمد ماجد. بوابة تعديل بلايستيشن 4 لإصدارات 4.50-5.07 و 6.70-14.02." />
+    <meta name="author" content="مكتب الشهاب لصيانة الأجهزة الإلكترونية - المهندس احمد ماجد">
+    <meta name="keywords"
+        content="PS4, PlayStation 4, GoldHEN, PSFree, Lapse, مكتب الشهاب, صيانة الأجهزة الإلكترونية, المهندس احمد ماجد, تعديل بلايستيشن 4">
+
+    <!-- Social / Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="مكتب الشهاب لصيانة الأجهزة الإلكترونية">
+    <meta property="og:title" content="مكتب الشهاب لصيانة الأجهزة الإلكترونية - PS4 Host">
+    <meta property="og:description"
+        content="بوابة تعديل بلايستيشن 4 الشاملة (4.50-5.07 و 6.70-14.02) — مكتب الشهاب لصيانة الأجهزة الإلكترونية، المهندس احمد ماجد.">
+    <meta property="og:image" content="https://th3painter2.github.io/ps4/includes/assets/images/alshihab-emblem.png">
+    <meta property="og:url" content="https://th3painter2.github.io/ps4/">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="مكتب الشهاب لصيانة الأجهزة الإلكترونية">
+    <meta name="twitter:description"
+        content="بوابة تعديل بلايستيشن 4 الشاملة (4.50-5.07 و 6.70-14.02) — المهندس احمد ماجد.">
+    <meta name="twitter:image" content="https://th3painter2.github.io/ps4/includes/assets/images/alshihab-emblem.png">
+
+    <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" id="main-stylesheet" href="">
+    <link rel="stylesheet" id="color-stylesheet" href="">
+    <script>
+        // Prevent theme flash before body renders
+        var savedTheme = localStorage.getItem('theme') || "index";
+        var savedColor = localStorage.getItem('color') || "default";
+        if (savedTheme) {
+            document.getElementById('main-stylesheet').setAttribute('href', './includes/css/layouts/' + savedTheme + '.css');
+        }
+        if (savedColor) {
+            document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
+        }
+        var rtlLangs = ["ar", "fa"];
+        var initialLang = localStorage.getItem('language') || "ar";
+        if (rtlLangs.indexOf(initialLang) !== -1) {
+            document.documentElement.dir = "rtl";
+            document.dir = "rtl";
+        } else {
+            document.documentElement.dir = "ltr";
+            document.dir = "ltr";
+        }
+
+        // Offer HTTP switch on PS4 if opened over HTTPS on a domain that supports plain HTTP (skip *.github.io since GitHub forces HTTPS)
+        var goToHttps = localStorage.getItem("dontHTTPS") != "1";
+        var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
+        var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
+        var isGithubIo = /\.github\.io$/i.test(window.location.hostname);
+        var isCurrentHTTPS = window.location.protocol === 'https:';
+        if (isThisPS4 && goToHttps && !isLocalServer && !isGithubIo && isCurrentHTTPS) {
+            if (confirm("مكتب الشهاب: أنت تتصفح عبر HTTPS مما قد يمنع إرسال الحمولات عبر المنفذ المحلي، هل تريد التبديل إلى HTTP؟ (موصى به)")) {
+                window.abortLoading = true;
+                window.location.href = window.location.href.replace(/^https:/, 'http:');
+            } else {
+                localStorage.setItem("dontHTTPS", "1");
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-900 text-white">
+    <main class="mainContainer">
+        <!-- ================= INITIAL HERO SCREEN ================= -->
+        <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen transition-opacity opacity-100">
+
+            <!-- Top Tactical HUD Header -->
+            <header>
+                <div class="hud-actions-group">
+                    <div class="hud-brand-chip">
+                        <img src="./includes/assets/icons/alshihab-logo.svg" alt="شعار مكتب الشهاب">
+                        <span>PS4 PRO HOST</span>
+                    </div>
+                    <button onclick="settingsPopup()" class="settings-btn hud-btn" title="الإعدادات" aria-label="الإعدادات">
+                        <!-- Custom Hexagonal Tactical Settings Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                    <button onclick="themePopup()" class="theme-btn hud-btn" title="التخصيص والثيمات" aria-label="التخصيص">
+                        <!-- Custom Precision Theme Swatch Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="21" x2="4" y2="14" />
+                            <line x1="4" y1="10" x2="4" y2="3" />
+                            <line x1="12" y1="21" x2="12" y2="12" />
+                            <line x1="12" y1="8" x2="12" y2="3" />
+                            <line x1="20" y1="21" x2="20" y2="16" />
+                            <line x1="20" y1="12" x2="20" y2="3" />
+                            <line x1="1" y1="14" x2="7" y2="14" />
+                            <line x1="9" y1="8" x2="15" y2="8" />
+                            <line x1="17" y1="16" x2="23" y2="16" />
+                        </svg>
+                    </button>
+                    <button onclick="aboutPopup()" class="about-btn hud-btn" title="حول" aria-label="حول">
+                        <!-- Custom Shield Info Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <line x1="12" y1="16" x2="12" y2="12" />
+                            <line x1="12" y1="8" x2="12.01" y2="8" />
+                        </svg>
+                    </button>
+                </div>
+
+                <button id="updateCache" class="hud-btn">تحديث الكاش</button>
+            </header>
+
+            <!-- Brand Crest & Studio Banner -->
+            <div id="brand-banner">
+                <div class="brand-crest-row">
+                    <span class="brand-divider-line"></span>
+                    <img src="./includes/assets/images/alshihab-emblem.svg" alt="شعار مكتب الشهاب" class="brand-emblem-img">
+                    <span class="brand-divider-line"></span>
+                </div>
+                <h1 class="brand-title">مكتب الشهاب</h1>
+                <div class="brand-subtitle-pill">
+                    <span class="brand-dot"></span>
+                    <span>لصيانة الأجهزة الإلكترونية</span>
+                </div>
+            </div>
+
+            <!-- Interactive Stealth Crimson PlayStation Launch Core -->
+            <button id="pslogo" aria-label="بدء التعديل - مكتب الشهاب">
+                <div id="ps-logo-container">
+                    <span class="core-ring-outer" aria-hidden="true"></span>
+                    <span class="core-ring-inner" aria-hidden="true"></span>
+                    <svg id="ps-logo" viewBox="0 0 32 32" fill="#ff2a4b" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M0.69116 21.9548C-0.506476 22.7935 -0.284724 24.2384 2.44769 25.1419C5.18011 26.0455 8.35603 26.2323 11.1505 25.729C11.0707 25.729 11.3102 25.729 11.1505 25.729V22.8774L8.43588 23.8C7.39792 24.1355 6.35997 24.2194 5.32202 23.9677C4.5236 23.7161 4.68328 23.2129 5.64139 22.7935L11.1505 20.7806V17.6774L3.48565 20.4452C2.52754 20.7806 1.56943 21.2839 0.69116 21.9548ZM19.2146 9.37419V17.5097C22.4881 19.1871 25.0431 17.5097 25.0431 13.1484C25.0431 8.70323 23.5261 6.69032 19.1348 5.09677C16.8193 4.25806 14.4241 3.50323 12.0288 3V27.2387L17.6178 29V8.61935C17.6178 7.69677 17.6178 7.02581 18.2565 7.27742C19.1348 7.52903 19.2146 8.45161 19.2146 9.37419ZM29.5941 20.0258C27.2787 19.1871 24.8036 18.8516 22.4083 19.1032C21.0779 19.1906 19.8294 19.5869 18.5759 20.0258V23.2968L23.7656 21.2839C24.8036 20.9484 25.8415 20.8645 26.8795 21.1161C27.6779 21.3677 27.5182 21.871 26.5601 22.2903L18.5759 25.3935V28.5806L29.5941 24.3032C30.3925 23.9677 31.1111 23.5484 31.7499 22.8774C32.3088 22.0387 32.0692 20.8645 29.5941 20.0258Z" />
+                    </svg>
+                </div>
+            </button>
+
+            <h3 id="click-to-start-text" class="text-white">انقر للبدء</h3>
+
+            <button onclick="clearInterval(autoJbInterval);"
+                class="hidden bg-red-600 hover:bg-red-700 text-white transition-colors"
+                id="stopAutoJb">
+                إيقاف التعديل التلقائي
+            </button>
+
+            <!-- Live Firmware & Chain Telemetry Capsule -->
+            <div class="compatibilityMessage">
+                <p id="PS4FW" class="text-white/70">-</p>
+                <p id="exploitChainLabel" class="text-white/70">-</p>
+            </div>
+
+            <a id="secondHostBtnInitial"
+                class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded-lg font-semibold disabled:opacity-50 transition-colors text-white text-center mb-4"
+                href="#" onclick="window.location.href = window.location.href.replace(/^https:/, 'http:'); return false;"
+                style="text-decoration: none;">
+                تحميل الحمولات عبر خادم Payload Loader (رابط HTTP)
+            </a>
+
+            <!-- Tactical HEN Flavor Selector Deck -->
+            <div id="choosejb-initial" class="gaming-panel">
+                <h3>اختر نكهة التعديل</h3>
+                <div class="hen-cards-row">
+                    <label class="hen-choice-card focus-within:border-blue-500" id="goldhen-label-initial">
+                        <input type="radio" name="hen" value="GoldHEN" onchange="saveJbFlavor(this.name, this.value)"
+                            class="accent-blue-500">
+                        <!-- Gold Crown Icon -->
+                        <svg class="hen-icon" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z" />
+                            <line x1="2" y1="21" x2="22" y2="21" />
+                        </svg>
+                        <span class="text-base font-bold text-white/90 select-none">GoldHEN</span>
+                    </label>
+
+                    <label id="PS4HEN-label-initial" class="hen-choice-card focus-within:border-blue-500">
+                        <input type="radio" name="hen" value="PS4HEN" onchange="saveJbFlavor(this.name, this.value)"
+                            class="accent-blue-500">
+                        <!-- Bolt Shield Icon -->
+                        <svg class="hen-icon" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                        <span class="text-base font-bold text-white/90 select-none">PS4HEN</span>
+                    </label>
+
+                    <label id="nexHEN-label-initial" class="hidden hen-choice-card focus-within:border-blue-500">
+                        <input type="radio" name="hen" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)"
+                            class="accent-blue-500">
+                        <!-- Core Chip Icon -->
+                        <svg class="hen-icon" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                        </svg>
+                        <span class="text-base font-bold text-white/90 select-none">nexHEN</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Bottom Dock: Engineer Signature + Scroll to Payloads -->
+            <div class="hero-bottom-dock">
+                <div class="engineer-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    <span>المهندس <strong class="engineer-name">احمد ماجد</strong></span>
+                </div>
+
+                <button id="scrollDown" title="الحمولات ووحدة التحكم" aria-label="الانتقال للحمولات"
+                    onclick="ui.exploitScreen.scrollIntoView({block: 'end', behavior: 'smooth'});">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="7 13 12 18 17 13" />
+                        <polyline points="7 6 12 11 17 6" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= EXPLOIT & PAYLOADS COMMAND CENTER ================= -->
+        <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white transition-opacity">
+            <div id="exploitContainer">
+                <!-- Panel 1: Exploit Console -->
+                <div id="exploit-status-panel" class="gaming-panel">
+                    <div class="panel-header-bar">
+                        <div class="panel-title-wrap">
+                            <span class="panel-status-led brand-dot"></span>
+                            <h2 id="state">حالة الثغرة</h2>
+                        </div>
+                        <button id="successRate" onclick="clearStats()">نسبة النجاح</button>
+                    </div>
+
+                    <div id="DebugConsole" class="font-mono" dir="ltr">
+                        <pre id='console'><center>في انتظار الأوامر من المستخدم</center></pre>
+                    </div>
+
+                    <!-- HEN Selector & Launch Bar -->
+                    <div id="henSelection">
+                        <label class="hen-choice-card focus-within:border-blue-500" id="goldhen-label-exploit">
+                            <input type="radio" name="hen2" value="GoldHEN" class="accent-blue-500"
+                                onchange="saveJbFlavor(this.name, this.value)">
+                            <span class="text-sm font-bold text-white/90 select-none">GoldHEN</span>
+                        </label>
+                        <label id="PS4HEN-label-exploit" class="hen-choice-card focus-within:border-blue-500">
+                            <input type="radio" name="hen2" value="PS4HEN" class="accent-blue-500"
+                                onchange="saveJbFlavor(this.name, this.value)">
+                            <span class="text-sm font-bold text-white/90 select-none">PS4HEN</span>
+                        </label>
+                        <label id="nexHEN-label-exploit" class="hidden hen-choice-card focus-within:border-blue-500">
+                            <input type="radio" name="hen2" value="nexHEN" class="accent-blue-500"
+                                onchange="saveJbFlavor(this.name, this.value)">
+                            <span class="text-sm font-bold text-white/90 select-none">nexHEN</span>
+                        </label>
+                        <button id="exploitRun" title="انقر للبدء"
+                            class="bg-blue-600 hover:bg-blue-700 transition-colors text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="6 4 20 12 6 20 6 4" />
+                            </svg>
+                        </button>
+                        <button id="autoJbTempStop"
+                            class="hidden bg-yellow-600 hover:bg-yellow-700 text-white transition-colors">
+                            إيقاف محاولات التعديل التلقائية مؤقتًا
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Payloads Arsenal -->
+                <div id="payloadsSection" class="gaming-panel">
+                    <div class="panel-header-bar">
+                        <div class="panel-title-wrap">
+                            <span class="panel-status-led brand-dot"></span>
+                            <h2 id="payloads-section-title">الحمولات</h2>
+                            <header class="flex hidden" id="header2" style="margin: 0 10px;">
+                                <button onclick="settingsPopup()" class="settings-btn hud-btn" title="الإعدادات" style="margin: 0 3px;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                </button>
+                                <button onclick="themePopup()" class="theme-btn hud-btn" title="التخصيص" style="margin: 0 3px;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="4" y1="21" x2="4" y2="14" />
+                                        <line x1="4" y1="10" x2="4" y2="3" />
+                                        <line x1="12" y1="21" x2="12" y2="12" />
+                                        <line x1="12" y1="8" x2="12" y2="3" />
+                                        <line x1="20" y1="21" x2="20" y2="16" />
+                                        <line x1="20" y1="12" x2="20" y2="3" />
+                                        <line x1="1" y1="14" x2="7" y2="14" />
+                                        <line x1="9" y1="8" x2="15" y2="8" />
+                                        <line x1="17" y1="16" x2="23" y2="16" />
+                                    </svg>
+                                </button>
+                                <button onclick="aboutPopup()" class="about-btn hud-btn" title="حول" style="margin: 0 3px;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                        <line x1="12" y1="16" x2="12" y2="12" />
+                                        <line x1="12" y1="8" x2="12.01" y2="8" />
+                                    </svg>
+                                </button>
+                            </header>
+                        </div>
+
+                        <div class="flex items-center flex-col gap-2">
+                            <input type="text" id="ps4IpInput"
+                                class="hidden bg-gray-700 text-white border border-white/20"
+                                placeholder="عنوان IP جهاز PS4">
+                            <select style="background: transparent;" id="ps4FwSelect"
+                                class="hidden font-semibold text-white">
+                                <option selected hidden>PS4 FW</option>
+                                <option value="4.50">4.50</option>
+                                <option value="4.55">4.55</option>
+                                <option value="4.70">4.70</option>
+                                <option value="4.71">4.71</option>
+                                <option value="4.72">4.72</option>
+                                <option value="4.73">4.73</option>
+                                <option value="4.74">4.74</option>
+                                <option value="5.00">5.00</option>
+                                <option value="5.01">5.01</option>
+                                <option value="5.03">5.03</option>
+                                <option value="5.05">5.05</option>
+                                <option value="5.07">5.07</option>
+                                <option value="5.50">5.50</option>
+                                <option value="5.53">5.53</option>
+                                <option value="5.55">5.55</option>
+                                <option value="5.56">5.56</option>
+                                <option value="6.00">6.00</option>
+                                <option value="6.02">6.02</option>
+                                <option value="6.20">6.20</option>
+                                <option value="6.50">6.50</option>
+                                <option value="6.51">6.51</option>
+                                <option value="6.70">6.70</option>
+                                <option value="6.71">6.71</option>
+                                <option value="6.72">6.72</option>
+                                <option value="7.00">7.00</option>
+                                <option value="7.01">7.01</option>
+                                <option value="7.02">7.02</option>
+                                <option value="7.50">7.50</option>
+                                <option value="7.51">7.51</option>
+                                <option value="7.55">7.55</option>
+                                <option value="8.00">8.00</option>
+                                <option value="8.01">8.01</option>
+                                <option value="8.03">8.03</option>
+                                <option value="8.50">8.50</option>
+                                <option value="8.52">8.52</option>
+                                <option value="9.00">9.00</option>
+                                <option value="9.03">9.03</option>
+                                <option value="9.04">9.04</option>
+                                <option value="9.50">9.50</option>
+                                <option value="9.51">9.51</option>
+                                <option value="9.60">9.60</option>
+                                <option value="10.00">10.00</option>
+                                <option value="10.01">10.01</option>
+                                <option value="10.50">10.50</option>
+                                <option value="10.70">10.70</option>
+                                <option value="10.71">10.71</option>
+                                <option value="11.00">11.00</option>
+                                <option value="11.02">11.02</option>
+                                <option value="11.50">11.50</option>
+                                <option value="11.52">11.52</option>
+                                <option value="12.00">12.00</option>
+                                <option value="12.02">12.02</option>
+                                <option value="12.50">12.50</option>
+                                <option value="12.52">12.52</option>
+                                <option value="13.00">13.00</option>
+                                <option value="13.02">13.02</option>
+                                <option value="13.04">13.04</option>
+                                <option value="13.50">13.50</option>
+                                <option value="13.52">13.52</option>
+                                <option value="14.00">14.00</option>
+                                <option value="14.02">14.02</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Category Navigation Tabs -->
+                    <div class="tabs">
+                        <ul id="default-tab" data-tabs-toggle="#default-tab-content" role="tablist">
+                            <li role="presentation">
+                                <button id="tools-tab" data-tabs-target="#tools" type="button" role="tab"
+                                    aria-controls="tools" aria-selected="false">الأدوات</button>
+                            </li>
+                            <li role="presentation">
+                                <button id="homebrew-tab" data-tabs-target="#homebrew" type="button" role="tab"
+                                    aria-controls="homebrew" aria-selected="false">تطبيقات</button>
+                            </li>
+                            <li role="presentation">
+                                <button id="linux-tab" data-tabs-target="#linux" type="button" role="tab"
+                                    aria-controls="linux" aria-selected="false">لينكس</button>
+                            </li>
+                            <li id="advancedPayloadsTab" class="hidden" role="presentation">
+                                <button id="advanced-tab" data-tabs-target="#advanced" type="button" role="tab"
+                                    aria-controls="advanced" aria-selected="false">المتقدم</button>
+                            </li>
+                            <li id="customPayloadsTab" class="hidden" role="presentation">
+                                <button id="custom-tab" data-tabs-target="#custom" type="button" role="tab"
+                                    aria-controls="custom" aria-selected="false">مخصص</button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Payloads List -->
+                    <div id="payloadsGrid" class="space-y-3">
+                        <div id="default-tab-content">
+                            <div class="hidden" id="tools" role="tabpanel" aria-labelledby="tools-tab"></div>
+                            <div class="hidden" id="homebrew" role="tabpanel" aria-labelledby="homebrew-tab"></div>
+                            <div class="hidden" id="linux" role="tabpanel" aria-labelledby="linux-tab"></div>
+                            <div class="hidden" id="advanced" role="tabpanel" aria-labelledby="advanced-tab"></div>
+                            <div class="hidden" id="custom" role="tabpanel" aria-labelledby="custom-tab">
+                                <p class="text-sm text-white/80 mb-2" id="customPayloadUpload">ارفع ملف حمولة مخصصة</p>
+                                <div class="flex gap-2 items-center">
+                                    <input type="file" id="customPayloadInput" style="width: 150px;"
+                                        class="bg-gray-700 p-2 rounded-lg flex-grow text-white border border-white/20"
+                                        accept=".bin,.elf">
+                                    <button id="sendCustomPayloadBtn" onclick="Loadpayloads('custom')"
+                                        title="إرسال الحمولة المخصصة"
+                                        class="bg-blue-600 hover:bg-blue-700 p-3 rounded-lg font-semibold transition-colors text-white">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="22" y1="2" x2="11" y2="13" />
+                                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a hidden
+                        class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg font-semibold disabled:opacity-50 transition-colors text-white text-center mt-2"
+                        href="#" onclick="window.location.href = window.location.href.replace(/^https:/, 'http:'); return false;"
+                        style="text-decoration: none;">
+                        تحميل الحمولات عبر خادم Payload Loader (رابط HTTP)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Signature -->
+        <footer id="site-footer" class="text-white/80">
+            <span><strong>مكتب الشهاب</strong> لصيانة الأجهزة الإلكترونية</span>
+            <span style="opacity:0.4;">|</span>
+            <span>بإشراف <strong class="engineer-name">المهندس احمد ماجد</strong></span>
+        </footer>
+    </main>
+
+    <!-- ================= ABOUT POPUP ================= -->
+    <div class="bg-black/50 hidden" id="about-popup-overlay">
+        <div id="about-popup" class="max-w-md">
+            <div class="popup-header-brand">
+                <img src="./includes/assets/images/alshihab-emblem.svg" alt="مكتب الشهاب">
+                <div>
+                    <h2 class="text-xl font-bold">حول مكتب الشهاب</h2>
+                    <div class="text-xs text-blue-300">لصيانة الأجهزة الإلكترونية — المهندس احمد ماجد</div>
+                </div>
+            </div>
+
+            <div class="modal-section-box space-y-2 text-sm text-white/80">
+                <p>الإصدار: 2.0</p>
+                <p>واجهة ويب غنية بالمميزات لتعديل البلايستيشن 4</p>
+                <p>مكتب الشهاب لصيانة الأجهزة الإلكترونية — المهندس احمد ماجد</p>
+            </div>
+
+            <div id="PS4FWOK" class="modal-section-box">
+                <h3 class="text-base font-bold mb-2">إصدارات PS4 المدعومة</h3>
+                <div id="listfw" class="text-white/80">
+                    <div id="fw450-507">4.50-5.07</div>
+                    <div id="fw67">6.7x</div>
+                    <div id="fw7">7.xx</div>
+                    <div id="fw8">8.xx</div>
+                    <div id="fw9">9.xx</div>
+                    <div id="fw10">10.xx</div>
+                    <div id="fw11">11.xx</div>
+                    <div id="fw12">12.xx</div>
+                    <div id="fw13">13.xx</div>
+                    <div id="fw140x">14.0x</div>
+                </div>
+            </div>
+
+            <small id="payloaderFirmwareSemiSupported">
+                <i class="text-xs text-white/70">* تحميل الحمولات عبر خادم Payload Loader مدعوم على جميع إصدارات النظام.</i>
+            </small>
+
+            <h3 class="text-base font-bold mt-4 mb-2" id="creditsHeader">الفضل يعود إلى</h3>
+            <div class="credits-grid text-white/80">
+                <span class="credit-chip credit-chip-highlight">مكتب الشهاب — المهندس احمد ماجد</span>
+                <span class="credit-chip">ArabPixel</span>
+                <span class="credit-chip">abc</span>
+                <span class="credit-chip">sleirsgoevy</span>
+                <span class="credit-chip">TheFlow</span>
+                <span class="credit-chip">Flatz</span>
+                <span class="credit-chip">Al Azif</span>
+                <span class="credit-chip">Nathan Fargo</span>
+                <span class="credit-chip">ufm42</span>
+                <span class="credit-chip">Egycnq</span>
+                <span class="credit-chip">Fire30</span>
+                <span class="credit-chip">Jordy</span>
+                <span class="credit-chip">Sonic-Iso</span>
+                <span class="credit-chip">Feyzee61</span>
+                <span class="credit-chip">Raw Game</span>
+                <span class="credit-chip">m0zz</span>
+                <span class="credit-chip">Dr.Yenyen</span>
+                <span class="credit-chip">Teligin174</span>
+                <span class="credit-chip">Payloads' devs</span>
+            </div>
+
+            <button onclick="aboutPopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg font-bold transition-colors text-white"
+                id="close-about">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- ================= SETTINGS POPUP ================= -->
+    <div class="bg-black/50 hidden" id="settings-popup-overlay">
+        <div id="settings-popup" class="max-w-lg">
+            <h2 class="text-2xl font-bold mb-4">الإعدادات</h2>
+
+            <!-- GoldHEN Versions -->
+            <div id="chooseGoldHEN" class="modal-section-box">
+                <h3 class="text-lg font-bold mb-2" id="ghVer">إصدارات GoldHEN</h3>
+                <div class="radio-group">
+                    <label class="text-white/90">
+                        <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
+                        <p>GoldHEN v2.4b18.14 - </p>
+                        <pre id="latestVer" style="margin:0 4px;"> الأحدث</pre>
+                    </label>
+                    <details>
+                        <summary>إصدارات أخرى</summary>
+                        <label class="text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.13" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.13</p>
+                        </label>
+                        <label class="text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.12" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.12</p>
+                        </label>
+                        <label class="text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.10" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.10</p>
+                        </label>
+                        <label class="text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.9" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.9</p>
+                        </label>
+                        <label class="text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.8" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.8</p>
+                        </label>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Exploit Chain -->
+            <div id="chooseExploitChain" class="modal-section-box">
+                <h3 class="text-lg font-bold mb-2" id="exploitChainTitle">سلسلة الثغرات</h3>
+                <div class="radio-group flex flex-wrap">
+                    <label class="text-white/80" id="modularLapseExp">
+                        <input type="radio" name="exploitChain" value="0" onchange="exploitChain(this.value);">
+                        <p id="modularLapse">PSFree Lapse Modular</p>
+                    </label>
+                    <label class="text-white/80" id="bundleLapseExp">
+                        <input type="radio" name="exploitChain" value="1" onchange="exploitChain(this.value);">
+                        <p id="bundleLapse">PSFree Lapse Bundle</p>
+                    </label>
+                    <label class="text-white/80" id="badHoistExp">
+                        <input type="radio" name="exploitChain" value="2" onchange="exploitChain(this.value);">
+                        <p id="badHoist">BadHoist</p>
+                    </label>
+                    <label class="text-white/80" id="cssFontFaceNetCtrlExp">
+                        <input type="radio" name="exploitChain" value="3" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceNetCtrl">CSSFontFace Netctrl</p>
+                    </label>
+                    <label class="text-white/80" id="cssFontFaceLapseExp">
+                        <input type="radio" name="exploitChain" value="4" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceLapse">CSSFontFace Lapse</p>
+                    </label>
+                    <label class="text-white/80" id="slopKitLapseExp">
+                        <input type="radio" name="exploitChain" value="5" onchange="exploitChain(this.value);">
+                        <p id="slopKitLapse">Slopkit Lapse</p>
+                    </label>
+                    <label class="text-white/80" id="slopKitNetCtrlExp">
+                        <input type="radio" name="exploitChain" value="6" onchange="exploitChain(this.value);">
+                        <p id="slopKitNetCtrl">Slopkit Netctrl</p>
+                    </label>
+                    <label class="text-white/80" id="relapseExp">
+                        <input type="radio" name="exploitChain" value="7" onchange="exploitChain(this.value);">
+                        <p id="relapse">Slopkit Relapse</p>
+                    </label>
+                    <label class="text-white/80" id="bpfDoubleFreeExp">
+                        <input type="radio" name="exploitChain" value="8" onchange="exploitChain(this.value);">
+                        <p id="bpfDoubleFree">Bpf Double Free</p>
+                    </label>
+                    <label class="text-white/80" id="slopkitAfterglowExp">
+                        <input type="radio" name="exploitChain" value="9" onchange="exploitChain(this.value);">
+                        <p id="slopkitAfterglow">Slopkit Afterglow</p>
+                    </label>
+                    <label class="text-white/80" id="wobkotLapseExp">
+                        <input type="radio" name="exploitChain" value="10" onchange="exploitChain(this.value);">
+                        <p id="wobkotLapse">Wobkot Lapse</p>
+                    </label>
+                    <label class="text-white/80" id="wobkotAfterglowExp">
+                        <input type="radio" name="exploitChain" value="11" onchange="exploitChain(this.value);">
+                        <p id="wobkotAfterglow">Wobkot Afterglow</p>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div id="advancedPayloads" class="modal-section-box mb-6">
+                <h3 class="text-lg font-bold mb-2" id="optionsHeader">الخيارات</h3>
+                <div class="mb-2">
+                    <label class="text-white/80">
+                        <input type="checkbox" id="advancedPayloadsInput" onclick="setAdvancedPayloads(this.checked)">
+                        <p id="showAdvancedPayloads">عرض الحمولات المتقدمة</p>
+                    </label>
+                </div>
+                <div class="flex items-center justify-between flex-wrap">
+                    <label id="autoJbOption" class="text-white/80">
+                        <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked)">
+                        <p id="autoJbText">التعديل التلقائي</p>
+                    </label>
+                    <div id="autoJbTimer">
+                        <button class="bg-blue-600 hover:bg-blue-700 font-bold text-white transition-colors"
+                            onclick="changeAutoJbTimer('+')" aria-label="زيادة الوقت">+</button>
+                        <p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>s</span></p>
+                        <button class="bg-blue-600 hover:bg-blue-700 font-bold text-white transition-colors"
+                            onclick="changeAutoJbTimer('-')" aria-label="تقليل الوقت">-</button>
+                    </div>
+                </div>
+                <label id="autoJbContainer" class="text-white/80">
+                    <input type="checkbox" id="autoJbRetry" onclick="setAutoJbRetry(this.checked)">
+                    <p id="autoJbRetryText">إعادة محاولة التعديل تلقائياً</p>
+                </label>
+                <label id="reloadAfterJb" class="text-white/80">
+                    <input type="checkbox" id="reloadAfterJbInput" onclick="setReloadAfterJb(this.checked)">
+                    <p id="reloadAfterJbText">إعادة تحميل الصفحة بعد عملية التعديل</p>
+                </label>
+                <label id="bareboneJBOption" class="text-white/80">
+                    <input type="checkbox" id="bareboneJBInput" onclick="setBareboneJB(this.checked)">
+                    <p id="bareboneJB">تجربة تعديل خام</p>
+                </label>
+            </div>
+
+            <button onclick="ipGuess()"
+                class="hidden w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg font-bold transition-colors text-white"
+                id="scanPayLoader">البحث عن خادم Payload Loader</button>
+            <button onclick="shutdownServer()"
+                class="hidden w-full mt-2 bg-red-600 hover:bg-red-700 p-3 rounded-lg font-bold transition-colors text-white"
+                id="shutdownServerBtn">إيقاف الخادم</button>
+            <button onclick="settingsPopup()"
+                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg font-bold transition-colors text-white"
+                id="close-settings">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- ================= CUSTOMIZATION / THEME POPUP ================= -->
+    <div class="bg-black/50 hidden" id="theme-popup-overlay">
+        <div id="theme-popup" class="max-w-lg">
+            <h2 class="text-2xl font-bold mb-4">التخصيص</h2>
+
+            <!-- Language -->
+            <div id="chooselang" class="modal-section-box">
+                <h3 class="text-lg font-bold mb-2">اللغة</h3>
+                <div class="radio-group flex flex-wrap">
+                    <label class="text-white/90">
+                        <input type="radio" name="language" value="ar" onchange="saveLanguage(this.value);">
+                        <p>العربية</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="language" value="en" onchange="saveLanguage(this.value);">
+                        <p>English</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="language" value="fa" onchange="saveLanguage(this.value);">
+                        <p>فارسی</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="language" value="ru" onchange="saveLanguage(this.value);">
+                        <p>Русский</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="language" value="es" onchange="saveLanguage(this.value);">
+                        <p>Espa&ntilde;ol</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="language" value="tr" onchange="saveLanguage(this.value);">
+                        <p>T&uuml;rk&ccedil;e</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="language" value="de" onchange="saveLanguage(this.value);">
+                        <p>Deutsch</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="language" value="zh-cn" onchange="saveLanguage(this.value);">
+                        <p>简体中文</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="language" value="pt-br" onchange="saveLanguage(this.value);">
+                        <p>Português (Brasil)</p>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Layout & Theme -->
+            <div id="chooseTheme" class="modal-section-box flex">
+                <h3 class="text-lg font-bold mb-2" id="layout">التصميم</h3>
+                <div class="radio-group flex flex-wrap mb-4" id="layouts">
+                    <label class="text-white/80">
+                        <input type="radio" name="theme" value="index" onchange="setLayout(this.value);">
+                        <p id="defaultTheme">الافتراضي</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="theme" value="compact" onchange="setLayout(this.value);">
+                        <p id="compactTheme">مُدمَج</p>
+                    </label>
+                </div>
+
+                <h3 class="text-lg font-bold mb-2" id="themeWord">الثيم</h3>
+                <div class="radio-group flex flex-wrap" id="colors">
+                    <label class="text-white/90">
+                        <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">
+                        <p id="defaultColor">الشهاب القرمزي</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="colorTheme" value="vibrant" onchange="setTheme(this.value);">
+                        <p id="vibrantColor">سايبر نيون</p>
+                    </label>
+                    <label class="text-white/80">
+                        <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
+                        <p id="catppuccinoColor">الذهبي الفاخر</p>
+                    </label>
+                </div>
+            </div>
+
+            <button onclick="themePopup()"
+                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg font-bold transition-colors text-white"
+                id="close-theme">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- ================= FAN THRESHOLD POPUP ================= -->
+    <div class="bg-black/50 hidden" id="choose-fanThreshold-overlay">
+        <div id="choose-fanThreshold" class="max-w-md">
+            <div class="popup-header-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none"
+                    stroke="#ff4d6d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                    style="margin: 0 0 0 10px;">
+                    <path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z" />
+                    <circle cx="12" cy="12" r="2" />
+                </svg>
+                <h2 class="text-2xl font-bold">سرعة المراوح</h2>
+            </div>
+
+            <div class="space-y-2 text-sm text-white/80 mb-4">
+                <p>يضبط درجة الحرارة التي تبدأ عندها المروحة بالعمل في وضع التوربو.</p>
+            </div>
+
+            <div class="modal-section-box">
+                <h3 class="text-base font-bold mb-2">قم باختيار درجة حرارة</h3>
+                <div class="fan-grid">
+                    <button class="fan-temp-btn hover:bg-blue-700" id="60" onclick="loadFanThreshold(this.id);"
+                        style="border-color: rgba(56,189,248,0.45); color: #7dd3fc;">60°C</button>
+                    <button class="fan-temp-btn hover:bg-blue-700" id="70" onclick="loadFanThreshold(this.id);"
+                        style="border-color: rgba(52,211,153,0.45); color: #6ee7b7;">70°C</button>
+                    <button class="fan-temp-btn hover:bg-blue-700" id="80" onclick="loadFanThreshold(this.id);"
+                        style="border-color: rgba(251,191,36,0.45); color: #fde68a;">80°C</button>
+                    <button class="fan-temp-btn hover:bg-blue-700" id="85" onclick="loadFanThreshold(this.id);"
+                        style="border-color: rgba(255,77,109,0.55); color: #fda4af;">85°C</button>
+                </div>
+            </div>
+
+            <div id="defaultTempDiv" class="flex justify-center flex-col">
+                <small class="text-center">&#8593;</small>
+                <small class="text-center" id="defaultTemp">الافتراضي</small>
+            </div>
+
+            <button onclick="chooseFanThreshold()"
+                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg font-bold transition-colors text-white"
+                id="close-fanChoose">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // Global Error Tracker
+        function reportGlobalError(title, details) {
+            var errorConsole = document.getElementById('console');
+            if (!errorConsole) return;
+
+            if (errorConsole.textContent.trim() === '--') {
+                errorConsole.textContent = '';
+            }
+
+            var entry = document.createElement('span');
+            entry.style.color = '#fb7185';
+            entry.style.whiteSpace = 'pre-wrap';
+            entry.textContent = '[مكتب الشهاب] ' + title + '\n' + details + '\n\n';
+            errorConsole.appendChild(entry);
+
+            var consolePanel = document.getElementById('DebugConsole');
+            if (consolePanel) consolePanel.scrollTop = consolePanel.scrollHeight;
+        }
+
+        window.onerror = function (msg, url, lineno, colno, error) {
+            var stack = error && error.stack ? error.stack : 'No stack trace';
+            var details = 'Host: مكتب الشهاب لصيانة الأجهزة الإلكترونية\nURL: ' + url + '\nLine: ' + lineno + ', Col: ' + colno + '\n\n' + stack;
+            console.error('[Al-Shihab][onerror]', msg, url, lineno, colno, stack);
+            reportGlobalError('Error: ' + msg, details);
+            return true;
+        };
+
+        window.addEventListener('unhandledrejection', function (event) {
+            var reason = event.reason;
+            var msg = reason instanceof Error
+                ? reason.message + '\n\nStack:\n' + reason.stack
+                : String(reason);
+            console.error('[Al-Shihab][unhandledrejection]', reason);
+            reportGlobalError('Unhandled Promise Rejection:', msg);
+        });
+
+        var ua = navigator.userAgent;
+        var isPS4 = ua.indexOf("PlayStation 4") !== -1;
+        var is67x = ((ua.indexOf(" 6.70") !== -1) || (ua.indexOf(" 6.71") !== -1) || (ua.indexOf(" 6.72") !== -1));
+        window.entrypoint672_result = 0;
+        window.exploitsetup672_result = 0;
+
+        var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
+        // Load 6.7x entrypoint early if needed (MUST run before DOMContentLoaded)
+        if (isPS4 && is67x && jailbreakNow) {
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', './src/badhoist/672entrypoint.js', false);
+                xhr.send('');
+                if (xhr.status === 200) {
+                    eval.call(top.window, xhr.responseText);
+                }
+            } catch (e) {
+                console.error("Early entrypoint hook failed: " + e.message);
+            }
+        }
+    </script>
+    <script src="./includes/js/storage.js"></script>
+    <script src="./includes/js/testMode.js"></script>
+    <script src="./includes/js/firmware.js"></script>
+    <script src="./includes/js/utilities.js"></script>
+    <script src="./includes/js/HENs.js"></script>
+    <script src="./includes/js/checkFw.js"></script>
+    <!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers -->
+    <script id="main-logic-loader">
+        (function () {
+            var isModern = 'noModule' in document.createElement('script');
+            var scriptPath = isModern ? './includes/js/jailbreak.js' : './includes/js/jailbreak-legacy.js';
+            document.write('<script src="' + scriptPath + '"><\/script>');
+        })();
+    </script>
+    <script src="./includes/js/initial.js"></script>
+    <script src="./includes/js/cache.js"></script>
+    <script src="./includes/js/deliverPayload.js"></script>
+    <script src="./includes/js/payloadsList.js"></script>
+    <script src="./includes/js/design.js"></script>
+    <script src="./includes/js/language.js"></script>
+    <script src="./includes/js/autoJbRetry.js"></script>
+    <script src="./includes/js/events.js"></script>
+    <script src="./includes/js/payloadsHandler.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.abortLoading) return;
+            if (typeof loadSettings === 'function') {
+                loadSettings();
+            }
+        });
+    </script>
+</body>
+
+</html>

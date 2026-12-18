@@ -1,0 +1,512 @@
+/* ==========================================================
+   AL-SHIHAB PS4 HOST — STEALTH CRIMSON GAMING (DEFAULT THEME)
+   Carbon Fiber + Obsidian + Neon Crimson Red (#e11d48 / #ff2a4b)
+   PS4 WebKit 4.50–14.02 & Modern Browser Compatible
+   ========================================================== */
+
+body {
+    background-color: #07070b;
+    background-image: url('../../assets/images/stealth-bg.svg'), url('../../assets/icons/carbon-pattern.svg');
+    background-size: cover, 16px 16px;
+    background-position: center center, top left;
+    background-repeat: no-repeat, repeat;
+    background-attachment: fixed, fixed;
+    color: #f4f4f6;
+}
+
+.bg-gray-900 {
+    background-color: transparent;
+}
+
+.bg-gray-800 {
+    background-color: rgba(16, 16, 22, 0.92);
+}
+
+.bg-gray-700 {
+    background-color: #1c1c26;
+}
+
+.bg-gray-700\/60 {
+    background-color: rgba(24, 24, 33, 0.85);
+}
+
+.bg-black\/50 {
+    background-color: rgba(4, 4, 8, 0.78);
+}
+
+.bg-white\/5 {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.bg-white\/10 {
+    background-color: rgba(225, 29, 72, 0.14);
+}
+
+.bg-yellow-600 {
+    background-color: #d97706;
+}
+
+.bg-yellow-700 {
+    background-color: #b45309;
+}
+
+.bg-blue-600 {
+    background-color: #dc2626;
+    background-image: -webkit-linear-gradient(135deg, #e11d48 0%, #b91c1c 100%);
+    background-image: linear-gradient(135deg, #e11d48 0%, #b91c1c 100%);
+}
+
+.bg-red-600 {
+    background-color: #dc2626;
+}
+
+.bg-red-700 {
+    background-color: #991b1b;
+}
+
+.bg-gray-50 {
+    background-color: transparent;
+}
+
+/* Text colors */
+.text-white {
+    color: #f8fafc;
+}
+
+.text-white\/90 {
+    color: rgba(248, 250, 252, 0.92);
+}
+
+.text-white\/80 {
+    color: rgba(241, 245, 249, 0.82);
+}
+
+.text-white\/70 {
+    color: rgba(203, 213, 225, 0.75);
+}
+
+.text-white\/60 {
+    color: rgba(148, 163, 184, 0.72);
+}
+
+.text-blue-400,
+.text-blue-500 {
+    color: #ff3b5c;
+}
+
+.text-blue-300 {
+    color: #fda4af;
+}
+
+.text-cyan-300 {
+    color: #fb7185;
+}
+
+.text-yellow-200 {
+    color: #fde68a;
+}
+
+.text-yellow-200\/80 {
+    color: rgba(253, 230, 138, 0.82);
+}
+
+.text-gray-600 {
+    color: #94a3b8;
+}
+
+/* Brand & Hero Accents */
+.brand-title {
+    color: #ffffff;
+    text-shadow: 0 0 24px rgba(225, 29, 72, 0.55), 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+.brand-subtitle-pill {
+    background: rgba(225, 29, 72, 0.14);
+    border: 1px solid rgba(255, 59, 92, 0.38);
+    color: #fecdd3;
+    -webkit-box-shadow: 0 0 18px rgba(225, 29, 72, 0.18);
+    box-shadow: 0 0 18px rgba(225, 29, 72, 0.18);
+}
+
+.brand-dot {
+    background-color: #ff2a4b;
+    -webkit-box-shadow: 0 0 10px #ff2a4b;
+    box-shadow: 0 0 10px #ff2a4b;
+}
+
+.brand-divider-line {
+    background: -webkit-linear-gradient(left, transparent, #e11d48, transparent);
+    background: linear-gradient(90deg, transparent, #e11d48, transparent);
+}
+
+/* Launch Core Button */
+#ps-logo-container {
+    background: -webkit-radial-gradient(circle at 35% 30%, #241219 0%, #111118 58%, #07070b 100%);
+    background: radial-gradient(circle at 35% 30%, #241219 0%, #111118 58%, #07070b 100%);
+    border: 2px solid rgba(255, 42, 75, 0.72);
+    -webkit-box-shadow: 0 0 0 6px rgba(225, 29, 72, 0.12), 0 0 38px rgba(225, 29, 72, 0.38), inset 0 0 24px rgba(225, 29, 72, 0.18);
+    box-shadow: 0 0 0 6px rgba(225, 29, 72, 0.12), 0 0 38px rgba(225, 29, 72, 0.38), inset 0 0 24px rgba(225, 29, 72, 0.18);
+}
+
+#ps-logo-container:hover {
+    border-color: #ff4d6d;
+    -webkit-box-shadow: 0 0 0 10px rgba(225, 29, 72, 0.2), 0 0 54px rgba(255, 42, 75, 0.62), inset 0 0 32px rgba(255, 42, 75, 0.28);
+    box-shadow: 0 0 0 10px rgba(225, 29, 72, 0.2), 0 0 54px rgba(255, 42, 75, 0.62), inset 0 0 32px rgba(255, 42, 75, 0.28);
+}
+
+.core-ring-outer {
+    border-color: rgba(255, 42, 75, 0.48);
+}
+
+.core-ring-inner {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+#ps-logo {
+    fill: #ff2a4b !important;
+    -webkit-filter: drop-shadow(0 0 12px rgba(255, 42, 75, 0.72));
+    filter: drop-shadow(0 0 12px rgba(255, 42, 75, 0.72));
+}
+
+#ps-logo-container:hover #ps-logo {
+    fill: #ff5c77 !important;
+}
+
+/* Panels & Cards */
+.gaming-panel,
+#choosejb-initial,
+#exploit-status-panel,
+#payloadsSection,
+#about-popup,
+#settings-popup,
+#theme-popup,
+#choose-fanThreshold {
+    background: -webkit-linear-gradient(165deg, rgba(22, 22, 30, 0.95) 0%, rgba(12, 12, 17, 0.96) 100%);
+    background: linear-gradient(165deg, rgba(22, 22, 30, 0.95) 0%, rgba(12, 12, 17, 0.96) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-top: 2px solid #e11d48;
+    -webkit-box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+#initial-screen.compact {
+    background: rgba(14, 14, 20, 0.96) !important;
+    border: 1px solid rgba(225, 29, 72, 0.32) !important;
+    border-bottom: 2px solid #e11d48 !important;
+}
+
+.compatibilityMessage {
+    background: rgba(16, 16, 22, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Header Action Buttons */
+.hud-btn,
+#initial-screen header button,
+#header2 button {
+    background-color: rgba(20, 20, 28, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+}
+
+.hud-btn:hover,
+#initial-screen header button:hover,
+#header2 button:hover {
+    background-color: rgba(225, 29, 72, 0.22);
+    border-color: #ff3b5c;
+    color: #ffffff;
+    -webkit-box-shadow: 0 0 16px rgba(225, 29, 72, 0.35);
+    box-shadow: 0 0 16px rgba(225, 29, 72, 0.35);
+}
+
+#updateCache {
+    background: rgba(225, 29, 72, 0.16);
+    border: 1px solid rgba(255, 59, 92, 0.48);
+    color: #ffe4e6;
+}
+
+#updateCache:hover {
+    background: #e11d48;
+    border-color: #ff4d6d;
+    color: #ffffff;
+}
+
+/* HEN Flavor Cards */
+.hen-choice-card {
+    background-color: rgba(18, 18, 25, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hen-choice-card:hover {
+    background-color: rgba(225, 29, 72, 0.14);
+    border-color: rgba(255, 59, 92, 0.55);
+}
+
+/* Debug Console Terminal */
+#DebugConsole {
+    background-color: #060609 !important;
+    background-image: url('../../assets/icons/console-watermark.svg') !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: 190px auto !important;
+    border: 1px solid rgba(225, 29, 72, 0.28) !important;
+    -webkit-box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.85);
+    box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.85);
+}
+
+/* Payload Cards */
+.payloadContainer > div {
+    background: -webkit-linear-gradient(155deg, rgba(24, 24, 33, 0.94) 0%, rgba(14, 14, 20, 0.96) 100%) !important;
+    background: linear-gradient(155deg, rgba(24, 24, 33, 0.94) 0%, rgba(14, 14, 20, 0.96) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-right: 3px solid rgba(225, 29, 72, 0.65) !important;
+}
+
+html[dir="ltr"] .payloadContainer > div {
+    border-right: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-left: 3px solid rgba(225, 29, 72, 0.65) !important;
+}
+
+.payloadContainer:hover > div {
+    background: -webkit-linear-gradient(155deg, rgba(36, 17, 24, 0.95) 0%, rgba(17, 14, 21, 0.98) 100%) !important;
+    background: linear-gradient(155deg, rgba(36, 17, 24, 0.95) 0%, rgba(17, 14, 21, 0.98) 100%) !important;
+    border-color: rgba(255, 59, 92, 0.65) !important;
+    -webkit-box-shadow: 0 8px 24px rgba(225, 29, 72, 0.2);
+    box-shadow: 0 8px 24px rgba(225, 29, 72, 0.2);
+}
+
+.payload-icon-wrap {
+    background: rgba(225, 29, 72, 0.14);
+    border: 1px solid rgba(255, 59, 92, 0.3);
+    color: #ff4d6d;
+}
+
+.fw-pill-badge {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fbbf24;
+}
+
+/* Radio & Checkbox */
+input[type="radio"] {
+    border: 2px solid #525264;
+    background: #121218;
+}
+
+input[type="radio"]:checked {
+    border: 2px solid #ff4d6d;
+    background: #e11d48;
+    -webkit-box-shadow: 0 0 10px rgba(225, 29, 72, 0.7);
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.7);
+}
+
+input[type="checkbox"] {
+    accent-color: #e11d48;
+}
+
+.accent-blue-500 {
+    accent-color: #e11d48;
+}
+
+/* Firmware highlight in About */
+.fwSelected {
+    border-radius: 6px;
+    background-color: #e11d48;
+    color: #ffffff;
+    -webkit-box-shadow: 0 0 12px rgba(225, 29, 72, 0.5);
+    box-shadow: 0 0 12px rgba(225, 29, 72, 0.5);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar-track {
+    background-color: rgba(10, 10, 14, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+    background: -webkit-linear-gradient(top, #ff2a4b, #991b1b);
+    background: linear-gradient(180deg, #ff2a4b, #991b1b);
+    border-radius: 10px;
+}
+
+/* Payload Category Badges */
+.category-tools {
+    background-color: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35) !important;
+}
+
+.category-advanced {
+    background-color: rgba(225, 29, 72, 0.2);
+    color: #fb7185;
+    border: 1px solid rgba(251, 113, 133, 0.4) !important;
+}
+
+.category-linux {
+    background-color: rgba(139, 92, 246, 0.18);
+    color: #c4b5fd;
+    border: 1px solid rgba(196, 181, 253, 0.35) !important;
+}
+
+.category-homebrew {
+    background-color: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.35) !important;
+}
+
+/* Borders */
+.border {
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.border-2 {
+    border-width: 2px;
+    border-style: solid;
+    border-color: currentColor;
+}
+
+.border-b {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+.border-white\/20 {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.border-blue-500 {
+    border-color: #e11d48;
+}
+
+.border-yellow-500\/50 {
+    border-color: rgba(245, 158, 11, 0.5);
+}
+
+.border-transparent {
+    border-color: transparent;
+}
+
+.border-gray-200,
+.border-gray-700 {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Hover & Focus */
+.hover\:bg-gray-700:hover {
+    background-color: rgba(225, 29, 72, 0.2);
+}
+
+.hover\:text-white:hover {
+    color: #ffffff;
+}
+
+.hover\:bg-white\/10:hover {
+    background-color: rgba(225, 29, 72, 0.18);
+}
+
+.hover\:bg-blue-700:hover {
+    background-color: #be123c;
+    background-image: -webkit-linear-gradient(135deg, #ff2a4b 0%, #be123c 100%);
+    background-image: linear-gradient(135deg, #ff2a4b 0%, #be123c 100%);
+    -webkit-box-shadow: 0 0 18px rgba(225, 29, 72, 0.45);
+    box-shadow: 0 0 18px rgba(225, 29, 72, 0.45);
+}
+
+.hover\:text-gray-600:hover,
+.hover\:text-gray-300:hover {
+    color: #fda4af;
+}
+
+.hover\:border-gray-300:hover {
+    border-color: rgba(255, 59, 92, 0.45);
+}
+
+.hover\:bg-blue-500\/40:hover {
+    background-color: rgba(225, 29, 72, 0.35);
+}
+
+.focus-within\:border-blue-500:focus-within {
+    border-color: #ff2a4b;
+}
+
+.focus\:ring-2:focus,
+.focus\:ring-blue-400:focus {
+    -webkit-box-shadow: 0 0 0 2px #ff3b5c;
+    box-shadow: 0 0 0 2px #ff3b5c;
+}
+
+/* Tabs */
+.tabs {
+    background-color: rgba(15, 15, 21, 0.96) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tabs ul {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.tabs button {
+    border-color: transparent;
+    color: rgba(226, 232, 240, 0.72);
+}
+
+.tabs button[aria-selected="true"] {
+    border-color: #ff2a4b;
+    color: #ff4d6d;
+    border-bottom: 2px solid #ff2a4b;
+    background: rgba(225, 29, 72, 0.12) !important;
+}
+
+.tabs button:not([aria-selected="true"]):hover {
+    color: #ffffff;
+    border-color: rgba(255, 77, 109, 0.45);
+}
+
+/* Signature & Scroll Button */
+.engineer-badge {
+    background: rgba(15, 15, 21, 0.88);
+    border: 1px solid rgba(225, 29, 72, 0.35);
+    color: #f8fafc;
+}
+
+.engineer-name {
+    color: #ff4d6d;
+}
+
+#scrollDown {
+    background: rgba(20, 20, 28, 0.85);
+    border: 1px solid rgba(225, 29, 72, 0.42);
+    color: #ff4d6d;
+}
+
+#scrollDown:hover {
+    background: rgba(225, 29, 72, 0.22);
+    border-color: #ff4d6d;
+    color: #ffffff;
+}
+
+#autoJbTimer {
+    border-color: #e11d48 !important;
+}
+
+#successRate {
+    background: rgba(225, 29, 72, 0.14);
+    border: 1px solid rgba(255, 59, 92, 0.34);
+    color: #fecdd3;
+}
+
+#successRate:hover {
+    background: rgba(225, 29, 72, 0.28);
+    color: #ffffff;
+}
+
+select option {
+    background-color: #14141c;
+    color: #f8fafc;
+}
+
+#site-footer {
+    background: rgba(9, 9, 13, 0.94);
+    border-top: 1px solid rgba(225, 29, 72, 0.3);
+}
